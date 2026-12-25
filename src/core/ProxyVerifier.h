@@ -113,7 +113,7 @@ BufferWriter &bwformat(BufferWriter &w, bwf::Spec const &spec, std::chrono::mill
 
 /** Parse the given address into an IPEndpoint.
  *
- * @param[in] addresses The comman separated addresss to parse, such as:
+ * @param[in] addresses The comma separated addresses to parse, such as:
  * "127.0.0.1:8081".
  *
  * @param[out] targets The parsed addresses as IPEndpoint objects.
