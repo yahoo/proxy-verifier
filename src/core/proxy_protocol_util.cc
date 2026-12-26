@@ -30,7 +30,7 @@ swoc::Rv<ssize_t>
 ProxyProtocolMsg::parse_pp_header_v1(swoc::TextView data)
 {
   // parse the data as a PROXY header v1. The data is expected to contain the v1
-  // signature to to enter this function
+  // signature to enter this function
   swoc::Rv<ssize_t> zret{-1};
   size_t size = 0;
   auto offset = data.find(PROXY_V1_EOH);
@@ -110,7 +110,7 @@ ProxyProtocolMsg::parse_pp_header_v1(swoc::TextView data)
     zret.note(S_ERROR, "Invalid PROXY header: IP address not valid");
     return zret;
   }
-  // valid PORXY header, return the size of it
+  // valid PROXY header, return the size of it
   m_version = ProxyProtocolVersion::V1;
   zret = size;
   return zret;
@@ -120,7 +120,7 @@ swoc::Rv<ssize_t>
 ProxyProtocolMsg::parse_pp_header_v2(swoc::TextView data)
 {
   // parse the data as a PROXY header v2. The data is expected to contain the v2
-  // signature to to enter this function
+  // signature to enter this function
   swoc::Rv<ssize_t> zret{-1};
   auto receivedBytes = data.size();
   auto const *hdr = reinterpret_cast<const ProxyHdr *>(data.data());
@@ -160,7 +160,7 @@ ProxyProtocolMsg::parse_pp_header_v2(swoc::TextView data)
       break;
     case 0x21: /* TCPv6 */
     {
-      // IPv6 address doesn't have to handle endianess
+      // IPv6 address doesn't have to handle endianness
       IPAddr srcAddr(reinterpret_cast<const in6_addr &>(hdr->v2.addr.ip6.src_addr));
       IPAddr dstAddr(reinterpret_cast<const in6_addr &>(hdr->v2.addr.ip6.dst_addr));
       m_src_addr.assign(IPSrv{srcAddr, ntohs(hdr->v2.addr.ip6.src_port)});
@@ -181,7 +181,7 @@ ProxyProtocolMsg::parse_pp_header_v2(swoc::TextView data)
     zret.note(S_ERROR, "Invalid PROXY header: IP address not valid");
     return zret;
   }
-  // valid PORXY header, return the size of it
+  // valid PROXY header, return the size of it
   m_version = ProxyProtocolVersion::V2;
   zret = size;
   return zret;
